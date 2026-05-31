@@ -12,10 +12,10 @@ export function VerPacientesHook() {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND}/pacientes`,
       );
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error("Erro ao buscar pacientes");
+        throw new Error(data?.message ?? "Erro ao buscar pacientes");
       }
-      const data = await response.json();
       setPacientes(data.pacientes);
     } catch (err: any) {
       setError(err.message);

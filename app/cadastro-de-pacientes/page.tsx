@@ -56,10 +56,18 @@ export default function CadastroDePacientes() {
             type="tel"
             id="telefone"
             name="telefone"
-            placeholder="Ex: (11) 99999-9999"
+            placeholder="Ex: 11999999999"
+            required
+            minLength={8}
+            maxLength={15}
+            pattern="\d{8,15}"
+            inputMode="numeric"
+            title="Digite apenas números, no mínimo 8 dígitos."
             className="w-full px-3 py-2.5 text-sm border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition"
             value={telefone}
-            onChange={(e) => setTelefone(e.target.value)}
+            onChange={(e) =>
+              setTelefone(e.target.value.replace(/\D/g, ""))
+            }
           />
         </div>
 

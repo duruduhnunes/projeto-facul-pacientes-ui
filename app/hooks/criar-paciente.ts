@@ -24,8 +24,12 @@ export function CriarPacienteHook() {
           body: JSON.stringify({ nome, email, telefone }),
         },
       );
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error("Erro ao criar paciente");
+        const msg = Array.isArray(data?.message)
+          ? data.message.join(", ")
+          : (data?.message ?? "Erro ao criar paciente");
+        throw new Error(msg);
       }
       setSuccess(true);
       setNome("");
