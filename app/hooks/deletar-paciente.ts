@@ -1,34 +1,29 @@
 import { useState } from "react";
 
 export function DeletarPacienteHook() {
-  const [id, setId] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
 
-  const deletarPaciente = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  async function deletarPaciente(id: string) {
     setLoading(true);
     setError(null);
-    setSuccess(false);
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND}/pacientes/${id}`,
-        {
-          method: "DELETE",
-        },
+        { method: "DELETE" },
       );
       if (!response.ok) {
-        throw new Error("Erro ao deletar paciente");
+        const data = await response.json().catch(() => null);
+        throw new Error(data?.message ?? "Erro ao deletar paciente");
       }
-      setSuccess(true);
-      setId("");
+      return true;
     } catch (err: any) {
       setError(err.message);
+      return false;
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  return { id, setId, loading, error, success, deletarPaciente };
+  return { loading, error, deletarPaciente };
 }

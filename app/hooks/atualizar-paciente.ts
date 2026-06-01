@@ -1,53 +1,42 @@
 import { useState } from "react";
 
+interface AtualizarPayload {
+  nome: string;
+  email: string;
+  telefone?: string;
+}
+
 export function AtualizarPacienteHook() {
-  const [id, setId] = useState("");
-  const [email, setEmail] = useState("");
-  const [nome, setNome] = useState("");
-  const [telefone, setTelefone] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState(false);
 
-  const atualizarPaciente = async (e: React.SubmitEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  async function atualizarPaciente(id: string, dados: AtualizarPayload) {
     setLoading(true);
     setError(null);
-    setSuccess(false);
     try {
       const response = await fetch(
         `${process.env.NEXT_PUBLIC_BACKEND}/pacientes/${id}`,
         {
           method: "PUT",
-          headers: {
-            "Content-Type": "application/json",
-          },
-          body: JSON.stringify({ nome, telefone, email }),
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(dados),
         },
       );
+      const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error("Erro ao atualizar paciente");
+        const msg = Array.isArray(data?.message)
+          ? data.message.join(", ")
+          : (data?.message ?? "Erro ao atualizar paciente");
+        throw new Error(msg);
       }
-      setSuccess(true);
+      return true;
     } catch (err: any) {
       setError(err.message);
+      return false;
     } finally {
       setLoading(false);
     }
-  };
+  }
 
-  return {
-    id,
-    setId,
-    email,
-    setEmail,
-    nome,
-    setNome,
-    telefone,
-    setTelefone,
-    loading,
-    error,
-    success,
-    atualizarPaciente,
-  };
+  return { loading, error, atualizarPaciente };
 }
