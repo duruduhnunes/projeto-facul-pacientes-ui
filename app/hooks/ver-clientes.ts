@@ -1,22 +1,22 @@
 import { useState, useEffect } from "react";
 
-export function VerPacientesHook() {
-  const [pacientes, setPacientes] = useState([]);
+export function VerClientesHook() {
+  const [clientes, setClientes] = useState([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const fetchPacientes = async () => {
+  const fetchClientes = async () => {
     setLoading(true);
     setError(null);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND}/pacientes`,
+        `${process.env.NEXT_PUBLIC_BACKEND}/clientes`,
       );
       const data = await response.json().catch(() => null);
       if (!response.ok) {
-        throw new Error(data?.message ?? "Erro ao buscar pacientes");
+        throw new Error(data?.message ?? "Erro ao buscar clientes");
       }
-      setPacientes(data.pacientes);
+      setClientes(data.clientes);
     } catch (err: any) {
       setError(err.message);
     } finally {
@@ -25,8 +25,8 @@ export function VerPacientesHook() {
   };
 
   useEffect(() => {
-    fetchPacientes();
+    fetchClientes();
   }, []);
 
-  return { pacientes, loading, error, fetchPacientes };
+  return { clientes, loading, error, fetchClientes };
 }

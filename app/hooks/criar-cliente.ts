@@ -1,6 +1,6 @@
 import { useState } from "react";
 
-export function CriarPacienteHook() {
+export function CriarClienteHook() {
   const [nome, setNome] = useState("");
   const [email, setEmail] = useState("");
   const [telefone, setTelefone] = useState("");
@@ -8,14 +8,14 @@ export function CriarPacienteHook() {
   const [error, setError] = useState<string | null>(null);
   const [success, setSuccess] = useState(false);
 
-  const criarPaciente = async (e: React.SubmitEvent<HTMLFormElement>) => {
+  const criarCliente = async (e: React.SubmitEvent<HTMLFormElement>) => {
     e.preventDefault();
     setLoading(true);
     setError(null);
     setSuccess(false);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND}/pacientes`,
+        `${process.env.NEXT_PUBLIC_BACKEND}/clientes`,
         {
           method: "POST",
           headers: {
@@ -28,7 +28,7 @@ export function CriarPacienteHook() {
       if (!response.ok) {
         const msg = Array.isArray(data?.message)
           ? data.message.join(", ")
-          : (data?.message ?? "Erro ao criar paciente");
+          : (data?.message ?? "Erro ao criar cliente");
         throw new Error(msg);
       }
       setSuccess(true);
@@ -52,6 +52,6 @@ export function CriarPacienteHook() {
     loading,
     error,
     success,
-    criarPaciente,
+    criarCliente,
   };
 }

@@ -1,23 +1,23 @@
 "use client";
 
 import PageCard from "../components/PageCard";
-import { CriarPacienteHook } from "../hooks/criar-paciente";
+import { CriarClienteHook } from "../hooks/criar-cliente";
 
-export default function CadastroDePacientes() {
+export default function CadastroDeClientes() {
   const {
     nome, setNome,
     email, setEmail,
     telefone, setTelefone,
     success, error, loading,
-    criarPaciente,
-  } = CriarPacienteHook();
+    criarCliente,
+  } = CriarClienteHook();
 
   return (
     <PageCard
-      title="Cadastrar Novo Paciente"
-      description="Preencha os dados abaixo para adicionar um paciente ao sistema."
+      title="Cadastrar Novo Cliente"
+      description="Preencha os dados abaixo para adicionar um cliente ao sistema."
     >
-      <form className="flex flex-col gap-5" onSubmit={criarPaciente}>
+      <form className="flex flex-col gap-5" onSubmit={criarCliente}>
         <div className="flex flex-col gap-1.5">
           <label htmlFor="nome" className="text-sm font-medium text-gray-700">
             Nome completo
@@ -79,7 +79,7 @@ export default function CadastroDePacientes() {
 
         {success && (
           <p className="text-sm text-green-600 bg-green-50 border border-green-200 rounded-lg px-3 py-2">
-            Paciente cadastrado com sucesso!
+            Cliente cadastrado com sucesso!
           </p>
         )}
 
@@ -88,7 +88,7 @@ export default function CadastroDePacientes() {
           disabled={loading}
           className="mt-2 w-full py-2.5 bg-blue-600 text-white text-sm font-semibold rounded-lg hover:bg-blue-700 active:scale-95 transition-all disabled:opacity-60 disabled:cursor-not-allowed"
         >
-          {loading ? "Cadastrando..." : "Cadastrar Paciente"}
+          {loading ? "Cadastrando..." : "Cadastrar Cliente"}
         </button>
       </form>
     </PageCard>
