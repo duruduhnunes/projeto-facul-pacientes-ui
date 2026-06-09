@@ -1,20 +1,20 @@
 import { useState } from "react";
 
-export function DeletarPacienteHook() {
+export function DeletarClienteHook() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function deletarPaciente(id: string) {
+  async function deletarCliente(id: string) {
     setLoading(true);
     setError(null);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND}/pacientes/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND}/clientes/${id}`,
         { method: "DELETE" },
       );
       if (!response.ok) {
         const data = await response.json().catch(() => null);
-        throw new Error(data?.message ?? "Erro ao deletar paciente");
+        throw new Error(data?.message ?? "Erro ao deletar cliente");
       }
       return true;
     } catch (err: any) {
@@ -25,5 +25,5 @@ export function DeletarPacienteHook() {
     }
   }
 
-  return { loading, error, deletarPaciente };
+  return { loading, error, deletarCliente };
 }

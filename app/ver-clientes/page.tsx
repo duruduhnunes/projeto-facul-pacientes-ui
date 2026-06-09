@@ -14,11 +14,11 @@ import {
   CloseOutlined,
   CheckOutlined,
 } from "@ant-design/icons";
-import { VerPacientesHook } from "../hooks/ver-pacientes";
-import { AtualizarPacienteHook } from "../hooks/atualizar-paciente";
-import { DeletarPacienteHook } from "../hooks/deletar-paciente";
+import { VerClientesHook } from "../hooks/ver-clientes";
+import { AtualizarClienteHook } from "../hooks/atualizar-cliente";
+import { DeletarClienteHook } from "../hooks/deletar-cliente";
 
-interface Paciente {
+interface Cliente {
   id: string;
   nome: string;
   email: string;
@@ -27,18 +27,18 @@ interface Paciente {
 
 type SearchMode = "email" | "id";
 
-export default function VerPacientes() {
-  const { pacientes, loading, error, fetchPacientes } = VerPacientesHook();
+export default function VerClientes() {
+  const { clientes, loading, error, fetchClientes } = VerClientesHook();
   const {
-    atualizarPaciente,
+    atualizarCliente,
     loading: savingUpdate,
     error: updateError,
-  } = AtualizarPacienteHook();
+  } = AtualizarClienteHook();
   const {
-    deletarPaciente,
+    deletarCliente,
     loading: savingDelete,
     error: deleteError,
-  } = DeletarPacienteHook();
+  } = DeletarClienteHook();
 
   const [searchMode, setSearchMode] = useState<SearchMode>("email");
   const [searchTerm, setSearchTerm] = useState("");
@@ -51,16 +51,16 @@ export default function VerPacientes() {
   });
   const [actionError, setActionError] = useState<string | null>(null);
 
-  const pacientesFiltrados = useMemo(() => {
+  const clientesFiltrados = useMemo(() => {
     const term = searchTerm.trim().toLowerCase();
-    if (!term) return pacientes as Paciente[];
-    return (pacientes as Paciente[]).filter((p) => {
+    if (!term) return clientes as Cliente[];
+    return (clientes as Cliente[]).filter((p) => {
       const campo = searchMode === "email" ? p.email : String(p.id);
       return campo.toLowerCase().includes(term);
     });
-  }, [pacientes, searchTerm, searchMode]);
+  }, [clientes, searchTerm, searchMode]);
 
-  function abrirEdicao(p: Paciente) {
+  function abrirEdicao(p: Cliente) {
     setExpandedId(p.id);
     setConfirmDeleteId(null);
     setActionError(null);
@@ -78,18 +78,18 @@ export default function VerPacientes() {
 
   async function salvarEdicao(id: string) {
     setActionError(null);
-    const ok = await atualizarPaciente(id, editForm);
+    const ok = await atualizarCliente(id, editForm);
     if (ok) {
-      await fetchPacientes();
+      await fetchClientes();
       setExpandedId(null);
     }
   }
 
   async function confirmarExclusao(id: string) {
     setActionError(null);
-    const ok = await deletarPaciente(id);
+    const ok = await deletarCliente(id);
     if (ok) {
-      await fetchPacientes();
+      await fetchClientes();
       setConfirmDeleteId(null);
       setExpandedId(null);
     }
@@ -109,20 +109,20 @@ export default function VerPacientes() {
         <div className="flex items-center justify-between mb-6">
           <div>
             <h1 className="text-2xl font-bold text-gray-900">
-              Pacientes Cadastrados
+              Clientes Cadastrados
             </h1>
             <p className="mt-1 text-sm text-gray-500">
-              {pacientesFiltrados.length > 0
-                ? `${pacientesFiltrados.length} paciente(s) ${searchTerm ? "encontrado(s)" : "no total"}`
-                : "Lista de todos os pacientes no sistema."}
+              {clientesFiltrados.length > 0
+                ? `${clientesFiltrados.length} cliente(s) ${searchTerm ? "encontrado(s)" : "no total"}`
+                : "Lista de todos os clientes no sistema."}
             </p>
           </div>
           <Link
-            href="/cadastro-de-pacientes"
+            href="/cadastro-de-clientes"
             className="inline-flex items-center gap-2 text-sm bg-blue-600 text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors font-medium"
           >
             <PlusOutlined />
-            Novo Paciente
+            Novo Cliente
           </Link>
         </div>
 
@@ -184,7 +184,7 @@ export default function VerPacientes() {
           {loading && (
             <div className="flex items-center justify-center py-16 text-gray-400 text-sm gap-2">
               <LoadingOutlined style={{ fontSize: 16 }} />
-              Carregando pacientes...
+              Carregando clientes...
             </div>
           )}
 
@@ -201,18 +201,18 @@ export default function VerPacientes() {
             </div>
           )}
 
-          {!loading && !error && pacientes.length === 0 && (
+          {!loading && !error && clientes.length === 0 && (
             <div className="flex items-center justify-center py-16 text-center">
               <div className="flex flex-col items-center gap-3 text-gray-400">
                 <TeamOutlined style={{ fontSize: 40 }} />
                 <p className="text-sm font-medium">
-                  Nenhum paciente cadastrado ainda.
+                  Nenhum cliente cadastrado ainda.
                 </p>
                 <Link
-                  href="/cadastro-de-pacientes"
+                  href="/cadastro-de-clientes"
                   className="text-sm text-blue-600 hover:underline"
                 >
-                  Cadastrar o primeiro paciente
+                  Cadastrar o primeiro cliente
                 </Link>
               </div>
             </div>
@@ -220,18 +220,18 @@ export default function VerPacientes() {
 
           {!loading &&
             !error &&
-            pacientes.length > 0 &&
-            pacientesFiltrados.length === 0 && (
+            clientes.length > 0 &&
+            clientesFiltrados.length === 0 && (
               <div className="flex items-center justify-center py-12 text-center">
                 <p className="text-sm text-gray-400">
-                  Nenhum paciente encontrado para "{searchTerm}".
+                  Nenhum cliente encontrado para "{searchTerm}".
                 </p>
               </div>
             )}
 
-          {!loading && !error && pacientesFiltrados.length > 0 && (
+          {!loading && !error && clientesFiltrados.length > 0 && (
             <ul className="divide-y divide-gray-100">
-              {pacientesFiltrados.map((p) => {
+              {clientesFiltrados.map((p) => {
                 const isExpanded = expandedId === p.id;
                 const isConfirmingDelete = confirmDeleteId === p.id;
                 return (

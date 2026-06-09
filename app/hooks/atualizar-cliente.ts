@@ -6,16 +6,16 @@ interface AtualizarPayload {
   telefone?: string;
 }
 
-export function AtualizarPacienteHook() {
+export function AtualizarClienteHook() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  async function atualizarPaciente(id: string, dados: AtualizarPayload) {
+  async function atualizarCliente(id: string, dados: AtualizarPayload) {
     setLoading(true);
     setError(null);
     try {
       const response = await fetch(
-        `${process.env.NEXT_PUBLIC_BACKEND}/pacientes/${id}`,
+        `${process.env.NEXT_PUBLIC_BACKEND}/clientes/${id}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -26,7 +26,7 @@ export function AtualizarPacienteHook() {
       if (!response.ok) {
         const msg = Array.isArray(data?.message)
           ? data.message.join(", ")
-          : (data?.message ?? "Erro ao atualizar paciente");
+          : (data?.message ?? "Erro ao atualizar cliente");
         throw new Error(msg);
       }
       return true;
@@ -38,5 +38,5 @@ export function AtualizarPacienteHook() {
     }
   }
 
-  return { loading, error, atualizarPaciente };
+  return { loading, error, atualizarCliente };
 }

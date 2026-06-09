@@ -9,8 +9,8 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
-  title: "Sistema de Pacientes",
-  description: "Sistema de gerenciamento de pacientes",
+  title: "Sistema de Clientes",
+  description: "Sistema de gerenciamento de clientes",
 };
 
 export default function RootLayout({

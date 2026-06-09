@@ -5,17 +5,17 @@ import { TeamOutlined, UserAddOutlined } from "@ant-design/icons";
 
 const actions = [
   {
-    href: "/ver-pacientes",
-    label: "Ver Pacientes",
+    href: "/ver-clientes",
+    label: "Ver Clientes",
     description:
-      "Consulte, busque, edite ou exclua pacientes cadastrados no sistema.",
+      "Consulte, busque, edite ou exclua clientes cadastrados no sistema.",
     color: "blue",
     icon: <TeamOutlined style={{ fontSize: 28 }} />,
   },
   {
-    href: "/cadastro-de-pacientes",
-    label: "Cadastrar Paciente",
-    description: "Adicione um novo paciente ao sistema.",
+    href: "/cadastro-de-clientes",
+    label: "Cadastrar Cliente",
+    description: "Adicione um novo cliente ao sistema.",
     color: "green",
     icon: <UserAddOutlined style={{ fontSize: 28 }} />,
   },
@@ -31,11 +31,11 @@ export default function Home() {
     <div className="flex flex-col items-center px-6 py-16 animate-fade-up">
       <div className="text-center max-w-2xl mb-12">
         <h1 className="text-4xl font-bold text-gray-900 mb-4">
-          Sistema de Gerenciamento de Pacientes
+          Sistema de Gerenciamento de Clientes
         </h1>
         <p className="text-lg text-gray-500">
           Gerencie cadastros, consulte informações e mantenha os dados dos seus
-          pacientes atualizados.
+          clientes atualizados.
         </p>
       </div>
 

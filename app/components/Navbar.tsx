@@ -11,7 +11,7 @@ import {
 
 const navLinks = [
   { href: "/", label: "Início", icon: <HomeOutlined /> },
-  { href: "/ver-pacientes", label: "Pacientes", icon: <TeamOutlined /> },
+  { href: "/ver-clientes", label: "Clientes", icon: <TeamOutlined /> },
 ];
 
 export default function Navbar() {
@@ -31,7 +31,7 @@ export default function Navbar() {
             <MedicineBoxFilled style={{ fontSize: 18 }} />
           </span>
           <span className="text-gray-900 group-hover:text-blue-600 transition-colors">
-            Sistema<span className="text-blue-600">Pacientes</span>
+            Sistema<span className="text-blue-600">Clientes</span>
           </span>
         </Link>
 
@@ -57,11 +57,11 @@ export default function Navbar() {
           <span className="mx-2 h-5 w-px bg-gray-200" aria-hidden />
 
           <Link
-            href="/cadastro-de-pacientes"
+            href="/cadastro-de-clientes"
             className="inline-flex items-center gap-1.5 text-sm bg-blue-600 text-white px-3.5 py-1.5 rounded-md hover:bg-blue-700 shadow-sm hover:shadow transition-all [&>.anticon]:flex"
           >
             <PlusOutlined />
-            Novo Paciente
+            Novo Cliente
           </Link>
         </nav>
       </div>
